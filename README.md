@@ -1,6 +1,6 @@
 # Knight's Tour for the VCS
 
-[Knight's Tour of SPLORR!!](https://github.com/playdeezgames/knights-tour-of-splorr) on an Atari 2600: take the knight to every square of a chessboard, once each. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator); not tried on real hardware.
+[Knight's Tour of SPLORR!!](https://github.com/playdeezgames/knights-tour-of-splorr) on an Atari 2600: take the knight to every square of a chessboard, once each. Made to run in the [VCS Emulator](https://github.com/playdeezgames/vcs-emulator). Also played on an Atari Flashback AR3080 (December 28, 2026); not tried on an original 2600.
 
 - **Joystick:** left and right go round the squares the knight can reach, and the button jumps. Down takes a move back and up puts it back; both repeat when held.
 - **Select** picks another square to start from, before the first move. **Reset** takes the knight back to the start.
