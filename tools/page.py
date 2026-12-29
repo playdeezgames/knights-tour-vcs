@@ -26,12 +26,13 @@ between('<div class="row">\n  <label class="file">', '<details>', '''<div class=
   <button id="mute" aria-pressed="false">Mute</button>
   <button id="pause" aria-pressed="false">Pause</button>
   <button id="full">Full screen</button>
+  <button id="power">Start over</button>
   <a href="knights-tour.a26" download>Download the cartridge</a>
 </div>
 <div hidden>
   <input type="file" id="file"><button id="bw"></button><button id="left"></button><button id="right"></button>
   <select id="controller"><option value="0"></option></select><select id="region"><option value="-1"></option></select>
-  <select id="mapper"></select><button id="blend" aria-pressed="false"></button><button id="power"></button>
+  <select id="mapper"></select><button id="blend" aria-pressed="false"></button>
 </div>
 <details open>''')
 between("<summary>Keys and files</summary>", "</details>", '''<summary>How to play</summary>
@@ -39,9 +40,10 @@ between("<summary>Keys and files</summary>", "</details>", '''<summary>How to pl
   <table>
     <tr><th>Choose a square</th><td>Left and Right go round the squares the knight can reach. The white corners show which. A gamepad or a touch screen works too; the red button is Space.</td></tr>
     <tr><th>Jump</th><td>Space. Been somewhere stupid? Down takes a move back, and Up puts it back.</td></tr>
-    <tr><th>Along the top</th><td>Squares visited, then tours done. The first turns red when the knight is stuck. Tours are forgotten when the page closes.</td></tr>
+    <tr><th>Along the top</th><td>Squares visited, then tours done. The first turns red when the knight is stuck.</td></tr>
     <tr><th>Select</th><td>1. Another square to start from, before the first move.</td></tr>
     <tr><th>Reset</th><td>2. Back to the start.</td></tr>
+    <tr><th>Saving</th><td>This browser keeps your place when the page closes. Start over wipes it, tours done too.</td></tr>
     <tr><th>Other keys</th><td>P pause, M mute, F full screen</td></tr>
   </table>
 </details>''')
@@ -60,6 +62,7 @@ rom = docs / "knights-tour.a26"
 build = hashlib.sha1(b"".join((docs / f).read_bytes() for f in ("vcs.wasm", "odin.js", "knights-tour.a26"))).hexdigest()[:10]
 page, n = re.subn(r'(odin\.js|vcs\.wasm)\?v=\w+', rf"\1?v={build}", page)
 assert n == 2, "the emulator's page has changed: its file links"
+swap("const SAVE = null;", f'const SAVE = {{ key: "vcs:knights-tour", rom: "{hashlib.sha1(rom.read_bytes()).hexdigest()[:10]}" }};')
 between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.exports;
   return fetch("knights-tour.a26?v={build}");
 }}).then((r) => {{
@@ -67,6 +70,7 @@ between("  vcs = mem.exports;\n", "\n  requestAnimationFrame", f'''  vcs = mem.e
   return r.arrayBuffer();
 }}).then((b) => {{
   insert(new Uint8Array(b), "Knight's Tour");
+  restore();
   requestAnimationFrame''')
 swap('say("The emulator could not load.", true)', 'say("The game could not load. Try reloading the page.", true)')
 (docs / "index.html").write_text(page)

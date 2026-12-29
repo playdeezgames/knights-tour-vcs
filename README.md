@@ -24,6 +24,6 @@ Needs the `vcs-emulator` and `knights-tour-of-splorr` repos next to this one.
 
 ## Different from the original
 
-- Tours done are forgotten when the power goes off.
+- Tours done are forgotten when the power goes off (the web page saves the whole machine, so there they last).
 - Visited squares are marked, not numbered, and moves are taken back one at a time.
 - It has sounds. The original is silent.
